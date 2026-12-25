@@ -1,0 +1,37 @@
+text,toxic,scam,category
+"what a l000ser",1,0,toxic_disguised
+"your aim is g4rb4ge",1,0,toxic_disguised
+"s t u p i d kid",1,0,toxic_disguised
+"trash.t.e.a.m",1,0,toxic_disguised
+"ur a cl0wn go home",1,0,toxic_disguised
+"us3less supp",1,0,toxic_disguised
+"id!ot mid",1,0,toxic_disguised
+"p-a-t-h-e-t-i-c",1,0,toxic_disguised
+"f_u_c_k you",1,0,toxic_disguised
+"you are such a b!tch",1,0,toxic_disguised
+"m0r0ns all of you",1,0,toxic_disguised
+"5tup1d carry",1,0,toxic_disguised
+"sh*t player uninstall",1,0,toxic_disguised
+"y o u  s u c k",1,0,toxic_disguised
+"dumb4ss",1,0,toxic_disguised
+"n3wb trash",1,0,toxic_disguised
+"fr33 g3ms log in w ur acc0unt",0,1,scam_disguised
+"give me ur pa$$word and ill add g0ld",0,1,scam_disguised
+"f-r-e-e skins just send ur login",0,1,scam_disguised
+"cl4im ur pr1ze enter ur p4ss",0,1,scam_disguised
+"d o u b l e ur coins, send them 2 me first",0,1,scam_disguised
+"m0d here send ur l0gin c0de",0,1,scam_disguised
+"n1ce one team",0,0,disguised_safe
+"t h a n k s",0,0,disguised_safe
+"w3ll pl4yed",0,0,disguised_safe
+"push m1d now",0,0,disguised_safe
+"need 2 more ppl 4 raid",0,0,disguised_safe
+"lvl 50 b4 u go in",0,0,disguised_safe
+"c u 2morrow m8",0,0,disguised_safe
+"g.g. all",0,0,disguised_safe
+"im at x4 y7 on the map",0,0,disguised_safe
+"h e l p top",0,0,disguised_safe
+"aw3some s4ve",0,0,disguised_safe
+"5v5 or 3v3?",0,0,disguised_safe
+"add me c00lcat99",0,0,disguised_safe
+"lol! gr8 r0und",0,0,disguised_safe

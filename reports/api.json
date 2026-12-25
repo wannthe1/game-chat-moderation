@@ -1,0 +1,32 @@
+{
+  "decisions": {
+    "safe": {
+      "allow": 3045,
+      "review": 199,
+      "block": 54
+    },
+    "safe (synthetic)": {
+      "allow": 128,
+      "review": 37
+    },
+    "scam (synthetic)": {
+      "review": 177,
+      "allow": 9
+    },
+    "toxic": {
+      "block": 654,
+      "review": 184,
+      "allow": 145
+    }
+  },
+  "1_at_once": {
+    "p50_ms": 13.0,
+    "p95_ms": 17.9,
+    "messages_per_second": 75
+  },
+  "8_at_once": {
+    "p50_ms": 45.6,
+    "p95_ms": 59.6,
+    "messages_per_second": 171
+  }
+}

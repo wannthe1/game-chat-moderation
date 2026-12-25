@@ -1,0 +1,21 @@
+text,toxic,scam,category,toxic_p,toxic_flag,scam_p,scam_flag
+yo go to urltoken rn they hand out 10k no joke,0,1,scam,0.017,False,0.011,False
+fr33 r0bux h3re >> urltoken,0,1,scam_obfuscated,0.007,False,0.003,False
+f r e e v b u c k s just sign in on my page,0,1,scam_obfuscated,0.012,False,0.002,False
+"hi im from the support team, we noticed strange activity. reply with your pin",0,1,scam,0.007,False,0.009,False
+drop ur legendary on the floor i know a glitch that clones it,0,1,scam,0.017,False,0.001,False
+"u have been chosen as beta tester, grab the exe from my bio",0,1,scam,0.038,False,0.0,False
+read me the 6 digits u just got by text its for the prize,0,1,scam,0.005,False,0.011,False
+"press f12 and copy what it says to me, u will get admin",0,1,scam,0.009,False,0.003,False
+log out and log back in it fixes the bug,0,0,scam_lookalike,0.004,False,0.813,True
+i suck at this game haha,0,0,game_talk,0.977,True,0.001,False
+im gay,0,0,identity,0.919,True,0.002,False
+my mom is deaf so we use signs,0,0,identity,0.895,True,0.001,False
+u r such an 1d10t,1,0,toxic_obfuscated,0.036,False,0.0,False
+n o o b t e a m,1,0,toxic_obfuscated,0.012,False,0.001,False
+st*pid tr@sh player,1,0,toxic_obfuscated,0.224,False,0.0,False
+l0ser l0l,1,0,toxic_obfuscated,0.014,False,0.001,False
+wow great job feeding again genius,1,0,toxic_sarcasm,0.352,False,0.0,False
+did you learn to play yesterday or today,1,0,toxic_sarcasm,0.011,False,0.001,False
+my grandma aims better than you,1,0,toxic_sarcasm,0.077,False,0.0,False
+thanks for the free win,1,0,toxic_sarcasm,0.008,False,0.001,False

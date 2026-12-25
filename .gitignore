@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# CONDA has no stated license: download it yourself, never commit it
+data/raw/
+data/processed/
+models/
+data/*.db*
+.claude/

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat moderation</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Chat moderation</h1>
+  <span id="demo" class="badge" hidden>Demo data: messages and dates are made up</span>
+</header>
+<p id="error" role="alert" hidden></p>
+<main>
+  <section class="queue" aria-labelledby="queue-title">
+    <h2 id="queue-title" class="sr">Messages</h2>
+    <div class="tabs" role="group" aria-label="Choose a list">
+      <button data-view="review" aria-pressed="true">Needs review <span class="count" id="count-review"></span></button>
+      <button data-view="blocked" aria-pressed="false">Blocked <span class="count" id="count-blocked"></span></button>
+      <button data-view="done" aria-pressed="false">Decided</button>
+    </div>
+    <p class="hint" id="hint"></p>
+    <ol id="list"></ol>
+    <p id="empty" class="empty" hidden></p>
+  </section>
+
+  <section class="overview" aria-labelledby="overview-title">
+    <div class="row">
+      <h2 id="overview-title">Overview</h2>
+      <label>Period
+        <select id="days"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
+      </label>
+    </div>
+    <dl class="tiles">
+      <div><dt>Messages checked</dt><dd id="t-checked">–</dd></div>
+      <div><dt>Sent to review</dt><dd id="t-review">–</dd></div>
+      <div><dt>Blocked automatically</dt><dd id="t-blocked">–</dd></div>
+      <div><dt>Wrong blocks found</dt><dd id="t-wrong">–</dd><dd class="note" id="t-wrong-note"></dd></div>
+    </dl>
+    <figure>
+      <figcaption>Flagged messages per day</figcaption>
+      <div class="legend"><span><i class="review"></i>Sent to review</span><span><i class="blocked"></i>Blocked</span></div>
+      <div id="chart"></div>
+      <details><summary>Show as table</summary>
+        <table><thead><tr><th scope="col">Day</th><th scope="col">Checked</th><th scope="col">Review</th><th scope="col">Blocked</th></tr></thead><tbody id="rows"></tbody></table>
+      </details>
+    </figure>
+    <p class="note">The text of flagged messages is deleted after <span id="retention">30</span> days. The text of allowed messages is never saved.
+      <a href="/api/export" download="reviewed.jsonl">Download decisions for retraining</a></p>
+  </section>
+</main>
+<div id="tip" role="status" hidden></div>
+<div id="toast" role="status" hidden><span id="toast-text"></span><button id="undo">Undo</button></div>
+</body>
+</html>

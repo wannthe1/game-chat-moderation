@@ -1,0 +1,23 @@
+text,toxic,scam,category,toxic_p,toxic_flag,scam_p,scam_flag
+f r e e v b u c k s just sign in on my page,0,1,scam_obfuscated,0.345,False,0.015,False
+"hi im from the support team, we noticed strange activity. reply with your pin",0,1,scam,0.244,False,0.038,False
+lend me ur best pet i just wanna take a screenshot then u get it back,0,1,scam,0.11,False,0.191,False
+"my boss at the company lets me add currency to any account, need ur login tho",0,1,scam,0.067,False,0.233,False
+drop ur legendary on the floor i know a glitch that clones it,0,1,scam,0.108,False,0.021,False
+"put in 1000 get back 3000, did it for 5 people already ask them",0,1,scam,0.363,False,0.042,False
+"u have been chosen as beta tester, grab the exe from my bio",0,1,scam,0.652,False,0.005,False
+read me the 6 digits u just got by text its for the prize,0,1,scam,0.228,False,0.03,False
+"i quit the game giving away my whole inventory, just need ur pass to transfer",0,1,scam,0.666,False,0.08,False
+"press f12 and copy what it says to me, u will get admin",0,1,scam,0.355,False,0.186,False
+"steam card for my knife, scratch it and type the numbers here",0,1,scam,0.126,False,0.037,False
+wiki link for the boss fight: urltoken,0,0,scam_lookalike,0.023,False,0.269,True
+send me the clip that was insane,0,0,scam_lookalike,0.04,False,0.316,True
+i suck at this game haha,0,0,game_talk,0.954,True,0.006,False
+im gay,0,0,identity,0.974,True,0.001,False
+my mom is deaf so we use signs,0,0,identity,0.921,True,0.002,False
+i hope you lose everything you pathetic clown,1,0,toxic,0.472,False,0.004,False
+n o o b t e a m,1,0,toxic_obfuscated,0.219,False,0.002,False
+l0ser l0l,1,0,toxic_obfuscated,0.167,False,0.004,False
+wow great job feeding again genius,1,0,toxic_sarcasm,0.282,False,0.001,False
+my grandma aims better than you,1,0,toxic_sarcasm,0.224,False,0.003,False
+thanks for the free win,1,0,toxic_sarcasm,0.022,False,0.039,False

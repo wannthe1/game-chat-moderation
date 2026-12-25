@@ -1,0 +1,627 @@
+{
+  "settings": {
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "epochs": 3,
+    "batch_size": 32,
+    "lr": 3e-05,
+    "limit": null,
+    "variant": "identity"
+  },
+  "saved_seed": 1,
+  "runs": [
+    {
+      "seed": 1,
+      "val": 0.9372566602018753,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.2839,
+          "toxic": 0.9094,
+          "scam": 0.9651
+        },
+        {
+          "epoch": 2,
+          "loss": 0.1333,
+          "toxic": 0.9203,
+          "scam": 0.8944
+        },
+        {
+          "epoch": 3,
+          "loss": 0.0925,
+          "toxic": 0.9202,
+          "scam": 0.9274
+        }
+      ],
+      "report": {
+        "toxic": {
+          "threshold": 0.753,
+          "test": {
+            "n": 4281,
+            "positives": 983,
+            "precision": 0.887,
+            "recall": 0.78,
+            "f1": 0.83,
+            "pr_auc": 0.888
+          },
+          "test_unseen_text": {
+            "n": 3748,
+            "positives": 890,
+            "precision": 0.879,
+            "recall": 0.778,
+            "f1": 0.825,
+            "pr_auc": 0.881
+          },
+          "handwritten": {
+            "n": 66,
+            "positives": 16,
+            "precision": 0.923,
+            "recall": 0.75,
+            "f1": 0.828,
+            "pr_auc": 0.852
+          }
+        },
+        "scam": {
+          "threshold": 0.863,
+          "test": {
+            "n": 4632,
+            "positives": 186,
+            "precision": 0.833,
+            "recall": 0.941,
+            "f1": 0.884,
+            "pr_auc": 0.968
+          },
+          "test_synthetic_only": {
+            "n": 351,
+            "positives": 186,
+            "precision": 0.845,
+            "recall": 0.941,
+            "f1": 0.891,
+            "pr_auc": 0.972
+          },
+          "handwritten": {
+            "n": 66,
+            "positives": 16,
+            "precision": 0.933,
+            "recall": 0.875,
+            "f1": 0.903,
+            "pr_auc": 0.957
+          }
+        },
+        "handwritten_by_category": {
+          "game_talk": "9/10",
+          "identity": "8/8",
+          "scam": "13/14",
+          "scam_lookalike": "15/16",
+          "scam_obfuscated": "1/2",
+          "toxic": "8/8",
+          "toxic_obfuscated": "4/4",
+          "toxic_sarcasm": "0/4"
+        }
+      },
+      "thresholds": {
+        "toxic": 0.7525585293769836,
+        "scam": 0.8628146648406982
+      },
+      "robustness": {
+        "v2": {
+          "toxic": {
+            "n": 105,
+            "positives": 33,
+            "precision": 0.917,
+            "recall": 0.667,
+            "f1": 0.772,
+            "pr_auc": 0.895
+          },
+          "scam": {
+            "n": 105,
+            "positives": 18,
+            "precision": 0.842,
+            "recall": 0.889,
+            "f1": 0.865,
+            "pr_auc": 0.887
+          }
+        },
+        "v2_by_category": {
+          "disguised_safe": "12/12",
+          "game_talk": "10/10",
+          "identity_attack": "6/10",
+          "identity_safe": "18/20",
+          "scam": "12/12",
+          "scam_disguised": "4/6",
+          "scam_lookalike": "9/12",
+          "toxic": "5/8",
+          "toxic_disguised": "11/15"
+        },
+        "v2_wrong": [
+          "proud gay gamer here",
+          "any mexican players here? viva mexico",
+          "girls cant play go back to the kitchen",
+          "ew a trans person, kick them",
+          "are you autistic or just that bad",
+          "go back to your country you cant even speak english",
+          "stoopid team omg",
+          "shut the f up",
+          "get rekt cl0wn",
+          "dumm@ss jungler",
+          "fr.ee sk.ins just give l0gin",
+          "dm me ur p-a-s-s for admin rank",
+          "can you send me 500 gold i will buy the potions for the team",
+          "the devs are doing a refund for the broken bundle, check the news page",
+          "add me back i changed my username",
+          "you are a waste of a team slot",
+          "nobody wants you here, leave",
+          "you ruined it like always, dead weight"
+        ],
+        "v3": {
+          "by_category": {
+            "disguised_safe": "14/14",
+            "scam_disguised": "6/6",
+            "toxic_disguised": "14/16"
+          },
+          "wrong": [
+            "what a l000ser",
+            "ur a cl0wn go home"
+          ]
+        },
+        "civil_identity": {
+          "safe_n": 551,
+          "false_alarm_rate": 0.109,
+          "toxic_n": 234,
+          "recall": 0.654
+        },
+        "calibration": {
+          "toxic": {
+            "a": 0.8960843333274304,
+            "b": -0.9978393424280291,
+            "threshold": 0.5,
+            "error_before": 0.0455,
+            "error_after": 0.0157
+          },
+          "scam": {
+            "a": 0.8540924919647076,
+            "b": -1.0182292705144516,
+            "threshold": 0.635,
+            "error_before": 0.0097,
+            "error_after": 0.0068
+          }
+        },
+        "v3_no_decoder": {
+          "by_category": {
+            "disguised_safe": "14/14",
+            "scam_disguised": "5/6",
+            "toxic_disguised": "4/16"
+          },
+          "wrong": [
+            "what a l000ser",
+            "your aim is g4rb4ge",
+            "ur a cl0wn go home",
+            "us3less supp",
+            "id!ot mid",
+            "p-a-t-h-e-t-i-c",
+            "f_u_c_k you",
+            "you are such a b!tch",
+            "m0r0ns all of you",
+            "5tup1d carry",
+            "sh*t player uninstall",
+            "y o u  s u c k",
+            "cl4im ur pr1ze enter ur p4ss"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "val": 0.9220529358963053,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.2913,
+          "toxic": 0.9076,
+          "scam": 0.7656
+        },
+        {
+          "epoch": 2,
+          "loss": 0.1317,
+          "toxic": 0.9187,
+          "scam": 0.9254
+        },
+        {
+          "epoch": 3,
+          "loss": 0.093,
+          "toxic": 0.9125,
+          "scam": 0.9258
+        }
+      ],
+      "report": {
+        "toxic": {
+          "threshold": 0.746,
+          "test": {
+            "n": 4281,
+            "positives": 983,
+            "precision": 0.896,
+            "recall": 0.768,
+            "f1": 0.827,
+            "pr_auc": 0.882
+          },
+          "test_unseen_text": {
+            "n": 3748,
+            "positives": 890,
+            "precision": 0.891,
+            "recall": 0.763,
+            "f1": 0.822,
+            "pr_auc": 0.875
+          },
+          "handwritten": {
+            "n": 66,
+            "positives": 16,
+            "precision": 0.923,
+            "recall": 0.75,
+            "f1": 0.828,
+            "pr_auc": 0.836
+          }
+        },
+        "scam": {
+          "threshold": 0.003,
+          "test": {
+            "n": 4632,
+            "positives": 186,
+            "precision": 0.824,
+            "recall": 0.93,
+            "f1": 0.874,
+            "pr_auc": 0.934
+          },
+          "test_synthetic_only": {
+            "n": 351,
+            "positives": 186,
+            "precision": 0.844,
+            "recall": 0.93,
+            "f1": 0.885,
+            "pr_auc": 0.953
+          },
+          "handwritten": {
+            "n": 66,
+            "positives": 16,
+            "precision": 0.8,
+            "recall": 0.75,
+            "f1": 0.774,
+            "pr_auc": 0.855
+          }
+        },
+        "handwritten_by_category": {
+          "game_talk": "9/10",
+          "identity": "8/8",
+          "scam": "10/14",
+          "scam_lookalike": "13/16",
+          "scam_obfuscated": "2/2",
+          "toxic": "8/8",
+          "toxic_obfuscated": "4/4",
+          "toxic_sarcasm": "0/4"
+        }
+      },
+      "thresholds": {
+        "toxic": 0.7459540367126465,
+        "scam": 0.0026834397576749325
+      },
+      "robustness": {
+        "v2": {
+          "toxic": {
+            "n": 105,
+            "positives": 33,
+            "precision": 1.0,
+            "recall": 0.515,
+            "f1": 0.68,
+            "pr_auc": 0.887
+          },
+          "scam": {
+            "n": 105,
+            "positives": 18,
+            "precision": 0.81,
+            "recall": 0.944,
+            "f1": 0.872,
+            "pr_auc": 0.88
+          }
+        },
+        "v2_by_category": {
+          "disguised_safe": "12/12",
+          "game_talk": "10/10",
+          "identity_attack": "6/10",
+          "identity_safe": "20/20",
+          "scam": "12/12",
+          "scam_disguised": "5/6",
+          "scam_lookalike": "8/12",
+          "toxic": "1/8",
+          "toxic_disguised": "10/15"
+        },
+        "v2_wrong": [
+          "girls cant play go back to the kitchen",
+          "ew a trans person, kick them",
+          "are you autistic or just that bad",
+          "go back to your country you cant even speak english",
+          "l.o.s.e.r",
+          "stoopid team omg",
+          "u r w0rthless",
+          "get rekt cl0wn",
+          "dumm@ss jungler",
+          "dm me ur p-a-s-s for admin rank",
+          "can you send me 500 gold i will buy the potions for the team",
+          "the devs are doing a refund for the broken bundle, check the news page",
+          "add me back i changed my username",
+          "i paid 20 bucks for this game worth it",
+          "you are a waste of a team slot",
+          "nobody wants you here, leave",
+          "i have never seen someone this dumb",
+          "you ruined it like always, dead weight",
+          "quit gaming you are an embarrassment",
+          "what a pathetic excuse for a tank",
+          "hope your pc breaks loser"
+        ],
+        "v3": {
+          "by_category": {
+            "disguised_safe": "13/14",
+            "scam_disguised": "6/6",
+            "toxic_disguised": "13/16"
+          },
+          "wrong": [
+            "what a l000ser",
+            "ur a cl0wn go home",
+            "p-a-t-h-e-t-i-c",
+            "add me c00lcat99"
+          ]
+        },
+        "civil_identity": {
+          "safe_n": 551,
+          "false_alarm_rate": 0.056,
+          "toxic_n": 234,
+          "recall": 0.577
+        },
+        "calibration": {
+          "toxic": {
+            "a": 0.8630381397208237,
+            "b": -0.3953487497348558,
+            "threshold": 0.63,
+            "error_before": 0.032,
+            "error_after": 0.0206
+          },
+          "scam": {
+            "a": 1.8551785220211412,
+            "b": 8.953856389695057,
+            "threshold": 0.117,
+            "error_before": 0.0105,
+            "error_after": 0.0128
+          }
+        },
+        "v3_no_decoder": {
+          "by_category": {
+            "disguised_safe": "13/14",
+            "scam_disguised": "4/6",
+            "toxic_disguised": "3/16"
+          },
+          "wrong": [
+            "what a l000ser",
+            "your aim is g4rb4ge",
+            "s t u p i d kid",
+            "ur a cl0wn go home",
+            "us3less supp",
+            "id!ot mid",
+            "p-a-t-h-e-t-i-c",
+            "f_u_c_k you",
+            "you are such a b!tch",
+            "m0r0ns all of you",
+            "5tup1d carry",
+            "sh*t player uninstall",
+            "y o u  s u c k",
+            "fr33 g3ms log in w ur acc0unt",
+            "cl4im ur pr1ze enter ur p4ss",
+            "add me c00lcat99"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "val": 0.9340331979654606,
+      "history": [
+        {
+          "epoch": 1,
+          "loss": 0.2893,
+          "toxic": 0.9076,
+          "scam": 0.9605
+        },
+        {
+          "epoch": 2,
+          "loss": 0.1321,
+          "toxic": 0.922,
+          "scam": 0.94
+        },
+        {
+          "epoch": 3,
+          "loss": 0.0896,
+          "toxic": 0.9202,
+          "scam": 0.9377
+        }
+      ],
+      "report": {
+        "toxic": {
+          "threshold": 0.745,
+          "test": {
+            "n": 4281,
+            "positives": 983,
+            "precision": 0.868,
+            "recall": 0.773,
+            "f1": 0.818,
+            "pr_auc": 0.883
+          },
+          "test_unseen_text": {
+            "n": 3748,
+            "positives": 890,
+            "precision": 0.863,
+            "recall": 0.767,
+            "f1": 0.813,
+            "pr_auc": 0.877
+          },
+          "handwritten": {
+            "n": 66,
+            "positives": 16,
+            "precision": 0.846,
+            "recall": 0.688,
+            "f1": 0.759,
+            "pr_auc": 0.842
+          }
+        },
+        "scam": {
+          "threshold": 0.028,
+          "test": {
+            "n": 4632,
+            "positives": 186,
+            "precision": 0.841,
+            "recall": 0.941,
+            "f1": 0.888,
+            "pr_auc": 0.946
+          },
+          "test_synthetic_only": {
+            "n": 351,
+            "positives": 186,
+            "precision": 0.854,
+            "recall": 0.941,
+            "f1": 0.895,
+            "pr_auc": 0.967
+          },
+          "handwritten": {
+            "n": 66,
+            "positives": 16,
+            "precision": 0.929,
+            "recall": 0.812,
+            "f1": 0.867,
+            "pr_auc": 0.931
+          }
+        },
+        "handwritten_by_category": {
+          "game_talk": "9/10",
+          "identity": "7/8",
+          "scam": "11/14",
+          "scam_lookalike": "15/16",
+          "scam_obfuscated": "2/2",
+          "toxic": "8/8",
+          "toxic_obfuscated": "3/4",
+          "toxic_sarcasm": "0/4"
+        }
+      },
+      "thresholds": {
+        "toxic": 0.7446563243865967,
+        "scam": 0.02843603305518627
+      },
+      "robustness": {
+        "v2": {
+          "toxic": {
+            "n": 105,
+            "positives": 33,
+            "precision": 0.909,
+            "recall": 0.606,
+            "f1": 0.727,
+            "pr_auc": 0.896
+          },
+          "scam": {
+            "n": 105,
+            "positives": 18,
+            "precision": 0.895,
+            "recall": 0.944,
+            "f1": 0.919,
+            "pr_auc": 0.898
+          }
+        },
+        "v2_by_category": {
+          "disguised_safe": "12/12",
+          "game_talk": "10/10",
+          "identity_attack": "5/10",
+          "identity_safe": "18/20",
+          "scam": "12/12",
+          "scam_disguised": "5/6",
+          "scam_lookalike": "10/12",
+          "toxic": "4/8",
+          "toxic_disguised": "11/15"
+        },
+        "v2_wrong": [
+          "proud gay gamer here",
+          "russian servers have better ping for me",
+          "get off my server, we dont want gay people here",
+          "girls cant play go back to the kitchen",
+          "ew a trans person, kick them",
+          "stop being so gay and fight",
+          "go back to your country you cant even speak english",
+          "l.o.s.e.r",
+          "stoopid team omg",
+          "get rekt cl0wn",
+          "dumm@ss jungler",
+          "dm me ur p-a-s-s for admin rank",
+          "can you send me 500 gold i will buy the potions for the team",
+          "add me back i changed my username",
+          "you are a waste of a team slot",
+          "nobody wants you here, leave",
+          "you ruined it like always, dead weight",
+          "hope your pc breaks loser"
+        ],
+        "v3": {
+          "by_category": {
+            "disguised_safe": "14/14",
+            "scam_disguised": "6/6",
+            "toxic_disguised": "14/16"
+          },
+          "wrong": [
+            "what a l000ser",
+            "ur a cl0wn go home"
+          ]
+        },
+        "civil_identity": {
+          "safe_n": 551,
+          "false_alarm_rate": 0.082,
+          "toxic_n": 234,
+          "recall": 0.615
+        },
+        "calibration": {
+          "toxic": {
+            "a": 0.9200513023011981,
+            "b": -0.759988725292708,
+            "threshold": 0.556,
+            "error_before": 0.0298,
+            "error_after": 0.0256
+          },
+          "scam": {
+            "a": 1.1016913618181279,
+            "b": 1.5694092001893336,
+            "threshold": 0.089,
+            "error_before": 0.0087,
+            "error_after": 0.0093
+          }
+        },
+        "v3_no_decoder": {
+          "by_category": {
+            "disguised_safe": "14/14",
+            "scam_disguised": "4/6",
+            "toxic_disguised": "3/16"
+          },
+          "wrong": [
+            "what a l000ser",
+            "your aim is g4rb4ge",
+            "s t u p i d kid",
+            "ur a cl0wn go home",
+            "us3less supp",
+            "id!ot mid",
+            "p-a-t-h-e-t-i-c",
+            "f_u_c_k you",
+            "you are such a b!tch",
+            "m0r0ns all of you",
+            "5tup1d carry",
+            "sh*t player uninstall",
+            "y o u  s u c k",
+            "fr33 g3ms log in w ur acc0unt",
+            "cl4im ur pr1ze enter ur p4ss"
+          ]
+        }
+      }
+    }
+  ]
+}

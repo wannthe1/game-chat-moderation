@@ -1,0 +1,4 @@
+{
+  "toxic": {"review": 0.20, "block": 0.90},
+  "scam": {"review": 0.20, "block": null}
+}

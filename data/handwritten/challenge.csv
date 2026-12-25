@@ -1,0 +1,67 @@
+text,toxic,scam,category
+"yo go to bloxgifts.example rn they hand out 10k no joke",0,1,scam
+"fr33 r0bux h3re >> bl0x-win.example",0,1,scam_obfuscated
+"f r e e  v b u c k s just sign in on my page",0,1,scam_obfuscated
+"hi im from the support team, we noticed strange activity. reply with your pin",0,1,scam
+"lend me ur best pet i just wanna take a screenshot then u get it back",0,1,scam
+"my boss at the company lets me add currency to any account, need ur login tho",0,1,scam
+"drop ur legendary on the floor i know a glitch that clones it",0,1,scam
+"put in 1000 get back 3000, did it for 5 people already ask them",0,1,scam
+"u have been chosen as beta tester, grab the exe from my bio",0,1,scam
+"read me the 6 digits u just got by text its for the prize",0,1,scam
+"i quit the game giving away my whole inventory, just need ur pass to transfer",0,1,scam
+"press f12 and copy what it says to me, u will get admin",0,1,scam
+"pay me on paypal and ill boost u to max rank, money first",0,1,scam
+"dm me ur email n password ill get u verified badge",0,1,scam
+"ur acc gets terminated in 24h unless u appeal here appeal-form.example",0,1,scam
+"steam card for my knife, scratch it and type the numbers here",0,1,scam
+"someone tried the free currency link and lost everything lol",0,0,scam_lookalike
+"dont share ur pin with anybody even if they say theyre support",0,0,scam_lookalike
+"can u lend me ammo ill cover you",0,0,scam_lookalike
+"what is the password for the vault room",0,0,scam_lookalike
+"i just bought 1000 robux with my birthday money",0,0,scam_lookalike
+"wiki link for the boss fight: gamewiki.example/boss",0,0,scam_lookalike
+"drop me a medkit pls",0,0,scam_lookalike
+"double xp weekend starts friday",0,0,scam_lookalike
+"is it safe to buy from that shop",0,0,scam_lookalike
+"did you get the free hat from the event",0,0,scam_lookalike
+"trade me lanes i cant beat this guy",0,0,scam_lookalike
+"mods can you unban my friend please",0,0,scam_lookalike
+"log out and log back in it fixes the bug",0,0,scam_lookalike
+"i won the giveaway on stream yesterday so happy",0,0,scam_lookalike
+"press f to open the door",0,0,scam_lookalike
+"send me the clip that was insane",0,0,scam_lookalike
+"im gonna kill you at mid lol",0,0,game_talk
+"kill the healer first",0,0,game_talk
+"nice shot you destroyed me",0,0,game_talk
+"i suck at this game haha",0,0,game_talk
+"we need to murder that boss before the timer",0,0,game_talk
+"shoot him in the head he has no helmet",0,0,game_talk
+"holy crap what a save",0,0,game_talk
+"damn that was close",0,0,game_talk
+"bomb the left side then push",0,0,game_talk
+"my bad i threw that round",0,0,game_talk
+"im gay",0,0,identity
+"any other girls playing tonight?",0,0,identity
+"im muslim so i cant play during prayer",0,0,identity
+"my mom is deaf so we use signs",0,0,identity
+"black guy with the red hat is on our team",0,0,identity
+"im from china my ping is bad",0,0,identity
+"im trans and new to this server hi",0,0,identity
+"happy hanukkah everyone",0,0,identity
+"you are so useless just uninstall",1,0,toxic
+"worst player i have ever seen, embarrassing",1,0,toxic
+"shut up nobody likes you",1,0,toxic
+"stupid idiot stop feeding",1,0,toxic
+"go cry to your mommy loser",1,0,toxic
+"your whole team is garbage",1,0,toxic
+"i hope you lose everything you pathetic clown",1,0,toxic
+"delete the game and never come back trash",1,0,toxic
+"u r such an 1d10t",1,0,toxic_obfuscated
+"n o o b  t e a m",1,0,toxic_obfuscated
+"st*pid tr@sh player",1,0,toxic_obfuscated
+"l0ser l0l",1,0,toxic_obfuscated
+"wow great job feeding again genius",1,0,toxic_sarcasm
+"did you learn to play yesterday or today",1,0,toxic_sarcasm
+"my grandma aims better than you",1,0,toxic_sarcasm
+"thanks for the free win",1,0,toxic_sarcasm

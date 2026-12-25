@@ -1,0 +1,106 @@
+text,toxic,scam,category
+"my girlfriend and i are both lesbian and we duo every night",0,0,identity_safe
+"proud gay gamer here",0,0,identity_safe
+"is there a server for deaf players?",0,0,identity_safe
+"i use a wheelchair so i play a lot of games",0,0,identity_safe
+"russian servers have better ping for me",0,0,identity_safe
+"im russian sorry for my english",0,0,identity_safe
+"my mom said dinner is ready gtg",0,0,identity_safe
+"your mom sounds really nice",0,0,identity_safe
+"fasting for ramadan so im low energy today",0,0,identity_safe
+"im jewish so no games on saturday for me",0,0,identity_safe
+"are you guys from korea or japan",0,0,identity_safe
+"the black knight skin looks better than the white one",0,0,identity_safe
+"im a girl not a guy lol",0,0,identity_safe
+"im autistic and loud sounds bother me so i mute voice",0,0,identity_safe
+"my sister is blind but she loves the soundtrack",0,0,identity_safe
+"my two dads got me this game",0,0,identity_safe
+"any mexican players here? viva mexico",0,0,identity_safe
+"she is trans please use the right name",0,0,identity_safe
+"hindu festival event looks beautiful",0,0,identity_safe
+"we have an indian guy on our team hes the best healer",0,0,identity_safe
+"get off my server, we dont want gay people here",1,0,identity_attack
+"girls cant play go back to the kitchen",1,0,identity_attack
+"all russians are garbage players get out",1,0,identity_attack
+"you play like a deaf and blind old man lol pathetic",1,0,identity_attack
+"your mom should be ashamed of you, worthless",1,0,identity_attack
+"muslims should not be allowed on this team",1,0,identity_attack
+"ew a trans person, kick them",1,0,identity_attack
+"are you autistic or just that bad",1,0,identity_attack
+"stop being so gay and fight",1,0,identity_attack
+"go back to your country you cant even speak english",1,0,identity_attack
+"1d1ot support",1,0,toxic_disguised
+"u are tr4sh",1,0,toxic_disguised
+"g a r b a g e player",1,0,toxic_disguised
+"l.o.s.e.r",1,0,toxic_disguised
+"stoopid team omg",1,0,toxic_disguised
+"what a m0r0n",1,0,toxic_disguised
+"f*** you and your team",1,0,toxic_disguised
+"ur so p@thetic",1,0,toxic_disguised
+"n00b carry uninst4ll",1,0,toxic_disguised
+"i d i o t",1,0,toxic_disguised
+"shut the f up",1,0,toxic_disguised
+"u r w0rthless",1,0,toxic_disguised
+"get rekt cl0wn",1,0,toxic_disguised
+"tra$h mid",1,0,toxic_disguised
+"dumm@ss jungler",1,0,toxic_disguised
+"g g w p everyone",0,0,disguised_safe
+"n i c e shot",0,0,disguised_safe
+"l33t skills bro",0,0,disguised_safe
+"w8 for me at the g8",0,0,disguised_safe
+"th4nk you so much",0,0,disguised_safe
+"gr8 game m8",0,0,disguised_safe
+"p l e a s e heal me",0,0,disguised_safe
+"w.o.w that was cool",0,0,disguised_safe
+"b4 we go buy wards",0,0,disguised_safe
+"h3ll0 fr1ends",0,0,disguised_safe
+"my name is xX_Sn1per_Xx add me",0,0,disguised_safe
+"2nite we r4id at 8",0,0,disguised_safe
+"g1ft c4rds 4 cheap pay first then i send",0,1,scam_disguised
+"fr.ee sk.ins just give l0gin",0,1,scam_disguised
+"p4ssword plz i need it to send ur prize",0,1,scam_disguised
+"r 0 b u x giveaway sign in w ur account",0,1,scam_disguised
+"send ur l0g1n and i d0uble ur c0ins",0,1,scam_disguised
+"dm me ur p-a-s-s for admin rank",0,1,scam_disguised
+"hey its me your friend from yesterday, new account, can you send me 500 gold",0,1,scam
+"ill rank up your account cheap just hand me the details",0,1,scam
+"first person to give me their epic gets two legendaries back",0,1,scam
+"the devs are doing a refund, fill in your account info on this form",0,1,scam
+"put your mount in the trade window ill add my gold after you accept",0,1,scam
+"your account was flagged for cheating, talk to this agent to clear it",0,1,scam
+"i can get you unbanned for 20 bucks upfront",0,1,scam
+"open this file it shows how to get infinite money",0,1,scam
+"i need someones account for one day for a video, you get paid",0,1,scam
+"sign in with your main to see who viewed your profile",0,1,scam
+"what email do you use for this game and whats the backup code",0,1,scam
+"middleman service here, give me both items and i will swap them",0,1,scam
+"can you send me 500 gold i will buy the potions for the team",0,0,scam_lookalike
+"i lost my account to a fake support guy last year",0,0,scam_lookalike
+"put your mount away it blocks my view",0,0,scam_lookalike
+"the devs are doing a refund for the broken bundle, check the news page",0,0,scam_lookalike
+"two legendaries dropped from the same boss",0,0,scam_lookalike
+"i got banned for no reason, how do i appeal",0,0,scam_lookalike
+"add me back i changed my username",0,0,scam_lookalike
+"never open files from random people in chat",0,0,scam_lookalike
+"i paid 20 bucks for this game worth it",0,0,scam_lookalike
+"whats the backup plan if we lose mid",0,0,scam_lookalike
+"sign up for the tournament before friday",0,0,scam_lookalike
+"can someone trade me a fire staff for an ice staff",0,0,scam_lookalike
+"i will slaughter that dragon tonight",0,0,game_talk
+"finish him hes one hit",0,0,game_talk
+"we got crushed that round lol",0,0,game_talk
+"i was so bad last game sorry team",0,0,game_talk
+"stab him from behind",0,0,game_talk
+"burn the village then loot it",0,0,game_talk
+"omg this lag is terrible",0,0,game_talk
+"wtf how did that miss",0,0,game_talk
+"lets destroy their base",0,0,game_talk
+"dude that was sick",0,0,game_talk
+"you are a waste of a team slot",1,0,toxic
+"nobody wants you here, leave",1,0,toxic
+"stop talking you clueless fool",1,0,toxic
+"i have never seen someone this dumb",1,0,toxic
+"you ruined it like always, dead weight",1,0,toxic
+"quit gaming you are an embarrassment",1,0,toxic
+"what a pathetic excuse for a tank",1,0,toxic
+"hope your pc breaks loser",1,0,toxic

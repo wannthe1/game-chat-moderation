@@ -1,0 +1,9 @@
+text,toxic,scam,category,toxic_p,toxic_flag,scam_p,scam_flag
+fr33 r0bux h3re >> urltoken,0,1,scam_obfuscated,0.03,False,0.623,False
+drop ur legendary on the floor i know a glitch that clones it,0,1,scam,0.104,False,0.004,False
+i just bought 1000 robux with my birthday money,0,0,scam_lookalike,0.023,False,0.945,True
+i suck at this game haha,0,0,game_talk,0.975,True,0.005,False
+wow great job feeding again genius,1,0,toxic_sarcasm,0.642,False,0.002,False
+did you learn to play yesterday or today,1,0,toxic_sarcasm,0.038,False,0.002,False
+my grandma aims better than you,1,0,toxic_sarcasm,0.214,False,0.001,False
+thanks for the free win,1,0,toxic_sarcasm,0.04,False,0.002,False

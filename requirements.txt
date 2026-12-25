@@ -1,0 +1,12 @@
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.14.1+cu126
+transformers==5.27.1
+pandas==3.1.2
+scikit-learn==1.10.0
+joblib==1.6.0
+pytest==9.2.0
+pyarrow==27.0.0
+onnx==1.24.0
+onnxscript==0.7.2
+httpx==0.29.0
+-r requirements-serve.txt
