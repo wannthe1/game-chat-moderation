@@ -42,9 +42,13 @@ export function makeDecoder(words) {
   function mostCommonSpelling(chars) {
     let options = [""];
     for (const c of chars) options = options.flatMap((o) => [...(SWAPS[c] ?? c)].map((x) => o + x));
-    let best = null;
-    for (const w of options) if (w.length >= 3 && vocab.has(w) && (best === null || vocab.get(w) > vocab.get(best))) best = w;
-    return best;
+    // Second try: squeeze letters repeated three times or more (loooser -> loser).
+    for (const form of [(w) => w, (w) => w.replace(/(.)\1{2,}/gu, "$1")]) {
+      let best = null;
+      for (const w of options.map(form)) if (w.length >= 3 && vocab.has(w) && (best === null || vocab.get(w) > vocab.get(best))) best = w;
+      if (best) return best;
+    }
+    return null;
   }
 
   function word(token) {

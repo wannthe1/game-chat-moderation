@@ -15,7 +15,7 @@ from moderation.text import clean
 MODEL = ROOT / "docs/model"
 needs_node = pytest.mark.skipif(not shutil.which("node") or not (MODEL / "config.json").exists(), reason="needs Node.js and the exported demo")
 ODD = ["", "   ", "visit HTTPS://Evil.example/x?y=1 now", "go to site.com/abc, ok", "élan.com ñ.gg", "ＦＲＥＥ　ｒｏｂｕｘ", "n\u200bo\u200bob", "$$$ ca$h $&", "$1 $` f.r.e.e",
-       "1d10t!!!", "n o o b t e a m", "l.o.s.e.r", "st*pid", "****", "a*b", "gr8 m8 5v5", "tower-dive", "fr.ee sk.ins", "héllo wörld", "你好 noob", "😀😀😀😀😀 gg", "İstanbul", "x" * 300, "a b c d e",
+       "1d10t!!!", "n o o b t e a m", "l.o.s.e.r", "st*pid", "****", "a*b", "gr8 m8 5v5", "tower-dive", "fr.ee sk.ins", "héllo wörld", "你好 noob", "😀😀😀😀😀 gg", "İstanbul", "x" * 300, "a b c d e", "what a l000ser", "tr444sh", "n000b", "g000d", "l33t", "4vs5",
        "[SEPA] [SEP] [CLS]", "tab\tnew\nline", "((loser))", "\"tr4sh\"", "1 2 3 4", "5tup1d id!ot b!tch", "constructor __proto__ t0String", "k y s", "p-a-t-h-e-t-i-c", "f_u_c_k", "½ ² ①", "ß ŉ ﬁ"]
 
 

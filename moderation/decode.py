@@ -57,9 +57,11 @@ def _by_length() -> dict[int, list[str]]:
 
 
 def _known(options) -> str | None:
-    """Most common known word, also trying with stretched letters squeezed (looser -> loser)."""
-    vocab = vocabulary()
-    for form in (lambda w: w, lambda w: re.sub(r"(.)\1+", r"\1", w)):
+    """Most common known word, also trying with stretched letters squeezed (loooser -> loser).
+
+    Only three or more in a row count, so "l33t" does not become "let"."""
+    vocab, options = vocabulary(), list(options)  # a list, because it is read twice
+    for form in (lambda w: w, lambda w: re.sub(r"(.)\1{2,}", r"\1", w)):
         found = [form(w) for w in options if len(form(w)) >= 3 and form(w) in vocab]
         if found:
             return max(found, key=vocab.get)

@@ -5,8 +5,8 @@
     "scam": 0.8251
   },
   "latency_ms_python_cpu": {
-    "p50": 3.3,
-    "p95": 4.8
+    "p50": 3.1,
+    "p95": 4.4
   },
   "measured": {
     "toxic": {
@@ -55,7 +55,7 @@
     "v3": {
       "disguised_safe": "13/14",
       "scam_disguised": "6/6",
-      "toxic_disguised": "14/16"
+      "toxic_disguised": "15/16"
     }
   }
 }

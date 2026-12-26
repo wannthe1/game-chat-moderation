@@ -84,6 +84,9 @@ worked. On a third set, written before the decoder existed:
 | Scam, disguised | 5, 4, 4 of 6 | **6, 6, 6 of 6** |
 | Harmless odd spelling | 14, 13, 14 of 14 | 14, 13, 14 of 14 |
 
+A later fix taught the decoder stretched letters ("l000ser" -> "loser"). It was found through this set's mistakes, so the table
+keeps the results from before it. The fix changed one message here and none in the training data.
+
 **Cost:** toxicity PR-AUC on normal chat went from 0.889 to 0.884 (validation: 0.922 to 0.912).
 The final model was chosen for fixing these failures, not for the best validation score.
 
