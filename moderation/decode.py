@@ -40,6 +40,14 @@ def vocabulary() -> dict[str, int]:
     return json.loads(VOCAB_FILE.read_text())
 
 
+def use_vocabulary(path) -> None:
+    """Read known words from another file. The public demo has its own list, without CONDA words."""
+    global VOCAB_FILE
+    VOCAB_FILE = path
+    vocabulary.cache_clear()
+    _by_length.cache_clear()
+
+
 @functools.lru_cache(maxsize=1)
 def _by_length() -> dict[int, list[str]]:
     out = {}

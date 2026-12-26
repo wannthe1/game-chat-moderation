@@ -25,14 +25,14 @@ class Logits(torch.nn.Module):
         return self.model(input_ids=input_ids, attention_mask=attention_mask).logits
 
 
-def convert(model, tok):
+def convert(model, tok, folder=SERVING):
     enc = tok(["hello there team", "gg"], padding=True, return_tensors="pt")
     batch, length = torch.export.Dim("batch"), torch.export.Dim("length", max=512)
     dims = {"input_ids": {0: batch, 1: length}, "attention_mask": {0: batch, 1: length}}
-    torch.onnx.export(Logits(model).eval(), (enc["input_ids"], enc["attention_mask"]), str(SERVING / "full.onnx"),
+    torch.onnx.export(Logits(model).eval(), (enc["input_ids"], enc["attention_mask"]), str(folder / "full.onnx"),
                       input_names=["input_ids", "attention_mask"], output_names=["logits"],
-                      dynamic_shapes=dims, dynamo=True, external_data=False)
-    quantize_dynamic(str(SERVING / "full.onnx"), str(SERVING / "int8.onnx"), weight_type=QuantType.QInt8, per_channel=True,
+                      dynamic_shapes=dims, dynamo=True, external_data=False, verbose=False)
+    quantize_dynamic(str(folder / "full.onnx"), str(folder / "int8.onnx"), weight_type=QuantType.QInt8, per_channel=True,
                      reduce_range=True)  # without this, CPUs lacking VNNI overflow and F1 drops to 0
 
 

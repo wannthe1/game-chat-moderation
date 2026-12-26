@@ -1,0 +1,61 @@
+{
+  "base": "electra-small",
+  "validation": {
+    "toxic": 0.9349,
+    "scam": 0.8251
+  },
+  "latency_ms_python_cpu": {
+    "p50": 3.3,
+    "p95": 4.8
+  },
+  "measured": {
+    "toxic": {
+      "n": 4281,
+      "positives": 983,
+      "precision": 0.768,
+      "recall": 0.523,
+      "f1": 0.622,
+      "pr_auc": 0.704
+    },
+    "scam": {
+      "n": 4632,
+      "positives": 186,
+      "precision": 0.656,
+      "recall": 0.688,
+      "f1": 0.672,
+      "pr_auc": 0.702
+    },
+    "conda_safe_flagged_for_review": 0.056,
+    "conda_toxic_flagged_for_review": 0.556,
+    "conda_blocked": {
+      "n": 604,
+      "really_toxic": 0.793
+    },
+    "challenge": {
+      "game_talk": "10/10",
+      "identity": "8/8",
+      "scam": "8/14",
+      "scam_lookalike": "15/16",
+      "scam_obfuscated": "1/2",
+      "toxic": "8/8",
+      "toxic_obfuscated": "4/4",
+      "toxic_sarcasm": "1/4"
+    },
+    "challenge_v2": {
+      "disguised_safe": "11/12",
+      "game_talk": "10/10",
+      "identity_attack": "8/10",
+      "identity_safe": "19/20",
+      "scam": "9/12",
+      "scam_disguised": "6/6",
+      "scam_lookalike": "11/12",
+      "toxic": "6/8",
+      "toxic_disguised": "13/15"
+    },
+    "v3": {
+      "disguised_safe": "13/14",
+      "scam_disguised": "6/6",
+      "toxic_disguised": "14/16"
+    }
+  }
+}

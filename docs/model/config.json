@@ -1,0 +1,26 @@
+{
+  "base": "electra-small",
+  "calibration": {
+    "toxic": [
+      0.9145771796684382,
+      -0.7727949785832099
+    ],
+    "scam": [
+      15.49109975340906,
+      32.43234346008474
+    ]
+  },
+  "policy": {
+    "toxic": {
+      "review": 0.2,
+      "block": 0.9
+    },
+    "scam": {
+      "review": 0.2,
+      "block": null
+    }
+  },
+  "limits": "This is a smaller demo model, trained only on data that is free to share. On real Dota 2 chat it flags about 55% of toxic messages, against 85% for the project's main model, and about 1 in 5 of the messages it blocks are harmless. It misses sarcasm and many game insults, and it only understands English.",
+  "model_bytes": 13957437,
+  "model_sha256": "8416263afbe0bd281ada9670ede45c3924d7681337be22c181ed8a0e9b1353de"
+}

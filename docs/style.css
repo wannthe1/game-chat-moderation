@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light dark;
+  --page: #f9f9f9; --surface: #fff; --ink: #191919; --ink-2: #5f5f5f; --line: #dcdcdc; --control: #8a8a8a;
+  --allow: #17794a; --review: #1f6fc9; --block: #b8430f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #a3a3a3; --line: #333; --control: #777;
+    --allow: #4cc38a; --review: #5aa5f5; --block: #f58a52;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 40px 20px 64px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 10px; text-wrap: balance; }
+h2 { margin: 0; }
+h2.small { font-size: 16px; margin: 32px 0 8px; }
+.lead, .about p, #why { color: var(--ink-2); margin: 0; }
+form { margin-top: 24px; }
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+textarea { width: 100%; font: inherit; font-size: 18px; color: inherit; background: var(--surface); border: 1px solid var(--control); border-radius: 8px; padding: 12px; resize: vertical; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; }
+button { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--control); border-radius: 8px; padding: 9px 14px; min-height: 44px; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+#check, .primary { background: var(--ink); color: var(--page); border-color: var(--ink); font-weight: 600; padding-inline: 20px; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--review); outline-offset: 2px; }
+#status { color: var(--ink-2); font-size: 14px; }
+.loading { margin-top: 14px; }
+progress { display: block; width: 100%; height: 6px; margin-top: 6px; accent-color: var(--ink); }
+.tabs { display: flex; gap: 22px; margin-top: 22px; border-bottom: 1px solid var(--line); }
+.tabs button { background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 8px 0; color: var(--ink-2); }
+.tabs button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+#result { margin-top: 28px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+#verdict { font-size: 24px; line-height: 1.25; }
+.allow #verdict { color: var(--allow); } .review #verdict { color: var(--review); } .block #verdict { color: var(--block); }
+#scores { margin: 18px 0 0; display: grid; gap: 14px; }
+#scores div { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; }
+#scores dt { font-weight: 600; } #scores dd { margin: 0; font-variant-numeric: tabular-nums; }
+.bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--ink); border-radius: 4px; }
+#read { margin: 18px 0 0; color: var(--ink-2); overflow-wrap: anywhere; } #read b { color: var(--ink); }
+#moderate .lead { margin-top: 20px; }
+#card { margin-top: 20px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; outline: none; }
+#card p { margin: 0; } #card .step { color: var(--ink-2); font-size: 14px; }
+#card .quote { font-size: 21px; line-height: 1.35; margin: 6px 0 16px; overflow-wrap: anywhere; }
+#card .row button { flex: 1 1 auto; text-align: center; overflow-wrap: normal; }
+#card .row button[aria-pressed="true"] { opacity: 1; border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+.answer { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+#card .primary { margin-top: 14px; }
+#card ul { list-style: none; margin: 14px 0 0; padding: 0; }
+#card li { padding: 10px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; } #card li .step { display: block; }
+#examples { display: flex; flex-wrap: wrap; gap: 10px; }
+a { color: inherit; text-underline-offset: 3px; }
+.about p + p { margin-top: 16px; }
+@media (max-width: 480px) { main { padding-top: 24px; } h1 { font-size: 26px; } }

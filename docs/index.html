@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Game chat moderation demo</title>
+<meta name="description" content="Type a game chat message and see whether an AI model would allow it, send it to a moderator or block it. Runs in your browser.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <h1>Game chat moderation</h1>
+  <p class="lead">An AI model checks chat messages for toxic language and scams, right here in your browser. What you type never leaves your device.</p>
+  <div class="loading"><span id="status" role="status">Loading the model…</span><progress id="progress" max="1" value="0" aria-label="Model download"></progress></div>
+
+  <div class="tabs" role="group" aria-label="Choose what to do">
+    <button type="button" id="tab-test" aria-pressed="true">Test the AI</button>
+    <button type="button" id="tab-moderate" aria-pressed="false">Be the moderator</button>
+  </div>
+
+  <div id="test">
+  <form id="form">
+    <label for="message">Would this message get through?</label>
+    <textarea id="message" rows="3" maxlength="300" autocomplete="off" enterkeyhint="go" placeholder="gg wp, one more game?"></textarea>
+    <div class="row">
+      <button id="check" type="submit" disabled>Check message</button>
+    </div>
+  </form>
+
+  <section id="result" aria-live="polite" hidden>
+    <h2 id="verdict"></h2>
+    <p id="why"></p>
+    <dl id="scores"></dl>
+    <p id="read" hidden>Read as: <b id="read-as"></b></p>
+  </section>
+
+  <section>
+    <h2 class="small">Or try one of these</h2>
+    <div id="examples"></div>
+  </section>
+  </div>
+
+  <div id="moderate" hidden>
+    <p class="lead">In a real game, messages the AI is unsure about go to a person. Judge ten example messages yourself, then see how often the AI agreed.</p>
+    <div id="card" tabindex="-1"></div>
+  </div>
+
+  <section class="about">
+    <h2 class="small">How it works</h2>
+    <p>First it undoes disguised spelling, so “tr4sh” is read as “trash”. Then a small neural network scores the message. High toxic scores are blocked, uncertain messages go to a person, and scams always go to a person.</p>
+    <h2 class="small">What it gets wrong</h2>
+    <p id="limits"></p>
+    <p><a href="https://github.com/wannthe1/game-chat-moderation">Code, full results and moderator dashboard on GitHub</a></p>
+  </section>
+</main>
+<noscript>This demo needs JavaScript, because the model runs in your browser.</noscript>
+</body>
+</html>

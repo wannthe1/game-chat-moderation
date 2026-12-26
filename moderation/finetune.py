@@ -47,8 +47,6 @@ def make_predict(model, tok, size=256, decoding=False):
 
 
 def run(seed, epochs, size, lr, limit=None, variant="base"):
-    torch.manual_seed(seed)
-    rng = np.random.default_rng(seed)
     train, val, test, challenge = load()
     decoding = variant == "identity"
     if variant != "base":
@@ -57,9 +55,26 @@ def run(seed, epochs, size, lr, limit=None, variant="base"):
         train["text"] = train["text"].map(decode)
     if limit:
         train = train.sample(limit, random_state=0).reset_index(drop=True)
-    tok = AutoTokenizer.from_pretrained(BASE, revision=REVISION)
+    best, history, model, tok, predict = train_model(
+        train, seed, epochs, size, lr, decoding, lambda predict: val_pr_auc(val, predict(val["text"].tolist())))
+    report, thresholds, mistakes = evaluate(predict, val, test, challenge)
+    robustness = evaluate_robustness(predict, val, test, thresholds)
+    if decoding:  # same model with the decoder switched off, to isolate its effect
+        robustness["v3_no_decoder"] = evaluate_v3(make_predict(model, tok), thresholds)
+    return dict(seed=seed, val=best, history=history, report=report, thresholds=thresholds,
+                robustness=robustness), mistakes, model, tok
+
+
+def train_model(train, seed, epochs, size, lr, decoding, validate, base=BASE, revision=REVISION, smooth=0.0):
+    """Train on `train` and keep the epoch with the best `validate(predict)` average.
+
+    `smooth` softens the 0/1 answers a little, which stops a model from becoming certain about everything.
+    """
+    torch.manual_seed(seed)
+    rng = np.random.default_rng(seed)
+    tok = AutoTokenizer.from_pretrained(base, revision=revision)
     model = AutoModelForSequenceClassification.from_pretrained(
-        BASE, revision=REVISION, num_labels=len(LABELS), problem_type="multi_label_classification",
+        base, revision=revision, num_labels=len(LABELS), problem_type="multi_label_classification",
         id2label=dict(enumerate(LABELS)), label2id={l: i for i, l in enumerate(LABELS)}).to(DEVICE)
     ids = tok(train["text"].tolist(), truncation=True, max_length=MAX_LEN)["input_ids"]
     lengths = [len(x) for x in ids]
@@ -81,7 +96,7 @@ def run(seed, epochs, size, lr, limit=None, variant="base"):
             enc = tok.pad({"input_ids": [ids[i] for i in idx]}, return_tensors="pt").to(DEVICE)
             with torch.autocast(DEVICE, torch.float16, enabled=DEVICE == "cuda"):
                 logits = model(input_ids=enc["input_ids"], attention_mask=enc["attention_mask"]).logits
-            loss = loss_fn(logits.float(), y[idx].to(DEVICE))
+            loss = loss_fn(logits.float(), y[idx].to(DEVICE) * (1 - smooth) + smooth / 2)
             opt.zero_grad(set_to_none=True)
             scaler.scale(loss).backward()
             scaler.unscale_(opt)
@@ -90,19 +105,14 @@ def run(seed, epochs, size, lr, limit=None, variant="base"):
             scaler.update()
             sched.step()
             total, count = total + loss.item(), count + 1
-        auc = val_pr_auc(val, predict(val["text"].tolist()))
+        auc = validate(predict)
         mean = float(np.mean(list(auc.values())))
         history.append({"epoch": epoch, "loss": round(total / count, 4), **{k: round(float(v), 4) for k, v in auc.items()}})
         print(f"seed {seed}", history[-1], f"{time.time() - start:.0f}s", flush=True)
         if mean > best:  # keep the epoch that does best on validation data
             best, best_state = mean, {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
     model.load_state_dict(best_state)
-    report, thresholds, mistakes = evaluate(predict, val, test, challenge)
-    robustness = evaluate_robustness(predict, val, test, thresholds)
-    if decoding:  # same model with the decoder switched off, to isolate its effect
-        robustness["v3_no_decoder"] = evaluate_v3(make_predict(model, tok), thresholds)
-    return dict(seed=seed, val=best, history=history, report=report, thresholds=thresholds,
-                robustness=robustness), mistakes, model, tok
+    return best, history, model, tok, predict
 
 
 def main():

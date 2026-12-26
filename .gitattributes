@@ -1,2 +1,4 @@
 * text=auto
 *.jpg binary
+*.onnx binary
+*.wasm binary

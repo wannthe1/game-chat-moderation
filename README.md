@@ -7,6 +7,13 @@ an API allows it, blocks it or sends it to a person, and moderators handle the u
 
 *Demo data: the scores come from the real model, the dates and past decisions are simulated.*
 
+## Try it
+
+**[Open the live demo](https://wannthe1.github.io/game-chat-moderation/)** on a phone or computer. Type a message and see whether it
+would be allowed, reviewed or blocked, or judge ten messages yourself and compare your answers with the model's.
+The model (14 MB) runs inside the browser, so messages never leave the device. It is a [smaller, weaker model](#the-browser-demo)
+than the one described below.
+
 ## Highlights
 
 - **Tested on unseen matches:** F1 of 0.825 on 4,281 real Dota 2 messages, against 0.806 for a TF-IDF baseline.
@@ -39,6 +46,7 @@ flowchart TD
 | Shared scoring for every model | `evaluate.py`, `compare.py` |
 | Text handling | `text.py`, `decode.py` |
 | API, storage, dashboard | `api.py`, `scorer.py`, `store.py`, `static/` |
+| Browser demo | `public_data.py`, `public_model.py`, `public_export.py`, page in `docs/` |
 
 ## Results
 
@@ -125,6 +133,27 @@ To try it with made-up traffic (real model scores, simulated dates and decisions
     .\.venv\Scripts\python.exe -m moderation.demo
     $env:MODERATION_DB = "data/demo.db"; .\.venv\Scripts\python.exe -m uvicorn moderation.api:app
 
+## The browser demo
+
+`docs/` is a static page: ONNX Runtime Web runs an 8-bit ELECTRA-small, and `docs/engine.js` repeats the Python text cleaning,
+spelling decoder and tokenizer. Tests check that both languages give the same answers on thousands of messages.
+
+CONDA has no stated license, so this model was trained without it: on Civil Comments, the synthetic scams and written game chat
+(`moderation/public_data.py`). CONDA only measured the result. The cost of leaving it out, on the same unseen Dota 2 matches:
+
+| Same cutoffs | Main model | Demo model |
+|---|---|---|
+| Toxic messages flagged | 85% | 55% |
+| Harmless messages flagged | 7.5% | 6% |
+| Blocked messages that are really toxic | 92% | 80% |
+| Toxic F1 (one seed each) | 0.830 | 0.622 |
+| Size | 269 MB | 14 MB |
+
+F1 uses a cutoff tuned on Dota 2 chat for the main model and a fixed 0.5 for the demo model.
+
+An earlier version treated harmless swearing ("damn good shot") as an insult. More examples of swearing at nobody fixed most of
+that. They were added after seeing validation mistakes, so the validation scores are optimistic; the CONDA numbers are not affected.
+
 ## Data
 
 - **[CONDA](https://github.com/usydnlp/CONDA)**: Dota 2 chat. Explicit and implicit toxicity
@@ -170,6 +199,12 @@ Put `CONDA_train.csv` and `CONDA_valid.csv` from the CONDA repo in `data/raw/con
 Start the API, then open http://127.0.0.1:8000 (dashboard) or http://127.0.0.1:8000/docs:
 
     .\.venv\Scripts\python.exe -m uvicorn moderation.api:app
+
+To rebuild and open the browser demo (http://127.0.0.1:8010):
+
+    .\.venv\Scripts\python.exe -m moderation.public_model
+    .\.venv\Scripts\python.exe -m moderation.public_export
+    .\.venv\Scripts\python.exe -m http.server 8010 --bind 127.0.0.1 --directory docs
 
 To only run the API, `requirements-serve.txt` is enough (no PyTorch).
 
